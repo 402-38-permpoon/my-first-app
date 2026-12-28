@@ -75,4 +75,3 @@ def generate_question():
         params = {"รัศมี (r)": f"{r} cm"}
         raw = {"r": r}
         steps
-        
