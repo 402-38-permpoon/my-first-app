@@ -85,4 +85,4 @@ def get_cute_shape_svg(q):
             '<polygon points="150,28 45,185 255,185" fill="#89CFF0" stroke="#4682B4" stroke-width="4" stroke-linejoin="round"/>'
             '<line x1="150" y1="28" x2="150" y2="185" stroke="#4682B4" stroke-width="2" stroke-dasharray="6,4"/>'
             + cute_face
-            + '<text x="150" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#2D3
+          
