@@ -3,7 +3,6 @@ import random
 import math
 import time
 
-# ---------------- ข้อมูลสูตรและรูปทรง ----------------
 FORMULAS = {
     "triangle": "1/2 x ฐาน x สูง",
     "rectangle": "กว้าง x ยาว",
@@ -20,53 +19,51 @@ ALL_FORMULA_OPTIONS = [
     "ฐาน x สูง",
 ]
 
-# ---------------- ฟังก์ชันสร้างภาพประกอบรูปทรง ----------------
 def get_shape_art(q):
     shape = q["shape"]
     raw = q["raw"]
     if shape == "triangle":
-        return f"""
-         /\\
-        /  \\      ความสูง (h) = {raw['h']} cm
-       /    \\
-      /______\\
-    ฐาน (b) = {raw['b']} cm
-"""
+        return (
+            "        /\\\n"
+            "       /  \\     ความสูง (h) = " + str(raw["h"]) + " cm\n"
+            "      /    \\\n"
+            "     /______\\\n"
+            "   ฐาน (b) = " + str(raw["b"]) + " cm"
+        )
     elif shape == "rectangle":
-        return f"""
-    +------------------+
-    |                  |  กว้าง (w) = {raw['w']} cm
-    |                  |
-    +------------------+
-       ยาว (l) = {raw['l']} cm
-"""
+        return (
+            "   +------------------+\n"
+            "   |                  |  กว้าง (w) = " + str(raw["w"]) + " cm\n"
+            "   |                  |\n"
+            "   +------------------+\n"
+            "      ยาว (l) = " + str(raw["l"]) + " cm"
+        )
     elif shape == "square":
-        return f"""
-    +------------+
-    |            |
-    |            |  ด้าน (s) = {raw['s']} cm
-    |            |
-    +------------+
-      ด้าน (s) = {raw['s']} cm
-"""
+        return (
+            "   +------------+\n"
+            "   |            |\n"
+            "   |            |  ด้าน (s) = " + str(raw["s"]) + " cm\n"
+            "   |            |\n"
+            "   +------------+\n"
+            "     ด้าน (s) = " + str(raw["s"]) + " cm"
+        )
     elif shape == "circle":
-        return f"""
-         *****
-       **     **
-      *    O----*   รัศมี (r) = {raw['r']} cm
-       **     **
-         *****
-"""
+        return (
+            "        *****\n"
+            "      **     **\n"
+            "     *    O----*   รัศมี (r) = " + str(raw["r"]) + " cm\n"
+            "      **     **\n"
+            "        *****"
+        )
     else:
-        return f"""
-       +--------------+
-      /              /  ความสูง (h) = {raw['h']} cm
-     /              /
-    +--------------+
-      ฐาน (b) = {raw['b']} cm
-"""
+        return (
+            "      +--------------+\n"
+            "     /              /  ความสูง (h) = " + str(raw["h"]) + " cm\n"
+            "    /              /\n"
+            "   +--------------+\n"
+            "     ฐาน (b) = " + str(raw["b"]) + " cm"
+        )
 
-# ---------------- ฟังก์ชันสร้างโจทย์ ----------------
 def generate_question():
     shape = random.choice(["triangle", "rectangle", "square", "circle", "parallelogram"])
 
@@ -75,8 +72,17 @@ def generate_question():
         height = random.randint(3, 12)
         area = 0.5 * base * height
         name_th = "รูปสามเหลี่ยม"
-        params = {"ฐาน (b)": f"{base} cm", "ความสูง (h)": f"{height} cm"}
+        params = {"ฐาน (b)": str(base) + " cm", "ความสูง (h)": str(height) + " cm"}
         raw = {"b": base, "h": height}
         steps = [
             "สูตร: พื้นที่ = 1/2 x ฐาน x สูง",
-            f"แทนค่า: = 1/2 x {base} x {height
+            "แทนค่า: = 1/2 x " + str(base) + " x " + str(height),
+            "คำนวณ: = " + str(base // 2) + " x " + str(height),
+            "ตอบ: = " + str(area) + " ตร.ซม."
+        ]
+    elif shape == "rectangle":
+        w = random.randint(3, 15)
+        l = random.randint(w + 1, 20)
+        area = w * l
+        name_th = "รูปสี่เหลี่ยมผืนผ้า"
+        params = {"ความกว้าง (w)": str(w)
